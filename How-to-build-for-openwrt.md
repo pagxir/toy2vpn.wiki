@@ -17,15 +17,16 @@ after finish we can get the file tun2socks, now just copy it to your openwrt sys
 
 ### if you use an shadowsocks (python version), need to patch it as follow:
 
-`--- tcprelay.py 2015-09-29 09:58:26.036657887 +0000`
-`+++ tcprelay.py_bak     2015-09-29 09:57:54.649312567 +0000`
-`@@ -414,6 +414,9 @@`
-`             # TODO check auth method`
-`             self._write_to_sock(b'\x05\00', self._local_sock)`
-`             self._stage = STAGE_ADDR`
-`+            dlen = ord(data[1]) + 2`
-`+            if (dlen < len(data)):`
-`+                self._handle_stage_addr(data[dlen:])`
-`             return`
-`         elif self._stage == STAGE_CONNECTING:`
-`             self._handle_stage_connecting(data)`
+`
+--- tcprelay.py 2015-09-29 09:58:26.036657887 +0000
++++ tcprelay.py_bak     2015-09-29 09:57:54.649312567 +0000`@@ -414,6 +414,9 @@
+              TODO check auth method
+             self._write_to_sock(b'\x05\00', self._local_sock)
+             self._stage = STAGE_ADDR
++            dlen = ord(data[1]) + 2
++            if (dlen < len(data)):
++                self._handle_stage_addr(data[dlen:])
+             return
+         elif self._stage == STAGE_CONNECTING:
+             self._handle_stage_connecting(data)
+`
