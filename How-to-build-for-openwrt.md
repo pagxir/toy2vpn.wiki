@@ -3,20 +3,25 @@ for example, we can download OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uCli
 
 ### Then, please use git clone to get the code from github.
 
-cd ~/OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1/package
+`cd ~/OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1/package`
 
-git clone https://github.com/pagxir/toy2vpn.git
+`git clone https://github.com/pagxir/toy2vpn.git`
 
 ### now, all necessary is all done. we just need to rename the file in toy2vpn/Makefile.openwrt to toy2vpn/Makefile
 
-mv toy2vpn/Makefile.openwrt toy2vpn/Makefile
+`mv toy2vpn/Makefile.openwrt toy2vpn/Makefile`
 
 ### start build now
+
 `cd ~/OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1`
+
 `make package/toy2vpn/compile V=99`
 
 after finish we can get the file tun2socks, now just copy it to your openwrt system, and run it
-./tun2socks -s ./tun2socks_ifup.socks0 10.3.0.1:8000 # your socks5 server should be listen on 10.3.0.1:8000
+`./tun2socks -s ./tun2socks_ifup.socks0 10.3.0.1:8000 `
+
+NOTICE: your socks5 server should be listen on 10.3.0.1:8000
 
 ### if you use an shadowsocks (python version), need to patch it as follow:
 
+http://www.etherss.com/support/index.php/topic/show/11
