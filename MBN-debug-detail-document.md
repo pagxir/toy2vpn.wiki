@@ -122,6 +122,10 @@ $ perl ./build_mcfgs.pl --force-regenerate --force-rebuild –source-dir=generic
 		<Member sizeOf="1" type="uint8">0 </Member> 
 		<Member sizeOf="1" type="uint8">6 </Member>
 		<Member sizeOf="6" type="uint32">8949024 8944302 8901026 8901160 8901260 8901490 </Member> <!-- iccid 列表, MBN自动切换需要用到这个列表 -->
+                <Member sizeOf="1" type="uint8">5 </Member>
+		<Member sizeOf="1" type="uint16">4 </Member>
+		<Member sizeOf="1" type="uint32">83952909 </Member>
+	</NvTrlRecord>
 ```
 
 其中数字83952909是文件头提到的版本号，需要保持跟文件头一致，当然了这里使用10进制，而文件头采用了16进制。
@@ -164,5 +168,4 @@ $ perl ./build_mcfgs.pl --force-regenerate --force-rebuild –source-dir=generic
 * mcfgAttributes属性: 按照XOR运行的属性值
 * 对应子节点Member是用来定制NV项的数据: 
 * sizeOf 数据的条目数量 type表示数据的类型
-
 
