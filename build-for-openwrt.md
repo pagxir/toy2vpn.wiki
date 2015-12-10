@@ -8,17 +8,11 @@ $ cd ~/OpenWrt-SDK-ar71xx-for-linux-x86_64-gcc-4.8-linaro_uClibc-0.9.33.2/packag
 $ git clone https://github.com/pagxir/toy2vpn.git
 ```
 
-### now, all necessary is all done. we just need to rename the file in toy2vpn/Makefile.openwrt to toy2vpn/Makefile
-
-```
-$ mv toy2vpn/Makefile.openwrt toy2vpn/Makefile
-```
-
 ### start build now
 
 ```
 $ cd ~/OpenWrt-SDK-ar71xx-for-linux-x86_64-gcc-4.8-linaro_uClibc-0.9.33.2
-$ make package/toy2vpn/compile V=99
+$ make package/toy2vpn/openwrt/compile V=99
 ```
 
 after finish we can get the file tun2socks, now just copy it to your openwrt system, and run it
