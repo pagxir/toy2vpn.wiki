@@ -1,10 +1,10 @@
 ### First, you need to prepare openwrt build environment, download sdk or other way.
-for example, we can download OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1 and extract to HOME directory.
+for example, we can download OpenWrt-SDK-ar71xx-for-linux-x86_64-gcc-4.8-linaro_uClibc-0.9.33.2.tar.bz2 and extract to HOME directory. 
 
 ### Then, please use git clone to get the code from github.
 
 ```
-$ cd ~/OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1/package
+$ cd ~/OpenWrt-SDK-ar71xx-for-linux-x86_64-gcc-4.8-linaro_uClibc-0.9.33.2/package
 $ git clone https://github.com/pagxir/toy2vpn.git
 ```
 
@@ -17,7 +17,7 @@ $ mv toy2vpn/Makefile.openwrt toy2vpn/Makefile
 ### start build now
 
 ```
-$ cd ~/OpenWrt-SDK-ar71xx-for-Linux-i686-gcc-4.3.3+cs_uClibc-0.9.30.1
+$ cd ~/OpenWrt-SDK-ar71xx-for-linux-x86_64-gcc-4.8-linaro_uClibc-0.9.33.2
 $ make package/toy2vpn/compile V=99
 ```
 
